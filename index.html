@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a1a">
+    <meta name="description" content="PinPoint - Get your exact location with precise coordinates and full address details">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>PinPoint - Exact Location</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="10" r="3"/>
+                    <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/>
+                </svg>
+                <h1>PinPoint</h1>
+            </div>
+            <p class="subtitle">Exact Location Finder</p>
+        </header>
+
+        <main class="main">
+            <div class="location-card glass-card">
+                <div class="card-header">
+                    <div class="pulse-dot" id="statusDot"></div>
+                    <span class="status-text" id="statusText">Ready to locate</span>
+                </div>
+
+                <div class="address-section">
+                    <div class="label">Full Address</div>
+                    <div class="address-text" id="addressText">Tap the button below to get started</div>
+                </div>
+
+                <div class="coordinates-grid">
+                    <div class="coord-box glass-inner">
+                        <div class="label">Latitude</div>
+                        <div class="value" id="latitude">--</div>
+                    </div>
+                    <div class="coord-box glass-inner">
+                        <div class="label">Longitude</div>
+                        <div class="value" id="longitude">--</div>
+                    </div>
+                    <div class="coord-box glass-inner">
+                        <div class="label">Accuracy</div>
+                        <div class="value" id="accuracy">--</div>
+                    </div>
+                    <div class="coord-box glass-inner">
+                        <div class="label">Altitude</div>
+                        <div class="value" id="altitude">--</div>
+                    </div>
+                </div>
+
+                <div class="metadata" id="metadata">
+                    <div class="meta-item" id="metaSpeed">
+                        <span class="meta-label">Speed</span>
+                        <span class="meta-value" id="speedValue">--</span>
+                    </div>
+                    <div class="meta-item" id="metaHeading">
+                        <span class="meta-label">Heading</span>
+                        <span class="meta-value" id="headingValue">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" id="locateBtn" onclick="getLocation()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    Get My Location
+                </button>
+
+                <div class="secondary-actions">
+                    <button class="btn btn-secondary" id="copyBtn" onclick="copyAddress()" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        Copy
+                    </button>
+                    <button class="btn btn-secondary" id="shareBtn" onclick="shareLocation()" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="18" cy="5" r="3"/>
+                            <circle cx="6" cy="12" r="3"/>
+                            <circle cx="18" cy="19" r="3"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                        </svg>
+                        Share
+                    </button>
+                    <button class="btn btn-secondary" id="mapsBtn" onclick="openInMaps()" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        Maps
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by OpenStreetMap Nominatim</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
